@@ -92,6 +92,11 @@ public class Side extends JPanel {
   private final Map<Note, DefaultMutableTreeNode> childrenNote = new HashMap<>();
 
   /**
+   * reloadable.
+   */
+  private boolean reloadable = false;
+
+  /**
    * Constructor.
    *
    * @param root       root
@@ -189,6 +194,13 @@ public class Side extends JPanel {
       }
     });
     add(tree);
+  }
+
+  /**
+   * enable reload.
+   */
+  public void enableReload() {
+    this.reloadable = true;
   }
 
   /**
@@ -314,6 +326,10 @@ public class Side extends JPanel {
    * reload table.
    */
   public void reloadTable() {
+    if (!reloadable) {
+      return;
+    }
+
     treeNodeTable.removeAllChildren();
     var nodes = childrenTable.values().stream()
         .sorted((o1, o2) -> {
@@ -376,6 +392,10 @@ public class Side extends JPanel {
    * reload sequence.
    */
   public void reloadSequence() {
+    if (!reloadable) {
+      return;
+    }
+
     treeNodeSequence.removeAllChildren();
     var nodes = childrenSequence.values().stream()
         .sorted((o1, o2) -> {
@@ -438,6 +458,10 @@ public class Side extends JPanel {
    * reload note.
    */
   public void reloadNote() {
+    if (!reloadable) {
+      return;
+    }
+
     treeNodeNote.removeAllChildren();
     var nodes = childrenNote.values().stream()
         .sorted((o1, o2) -> {

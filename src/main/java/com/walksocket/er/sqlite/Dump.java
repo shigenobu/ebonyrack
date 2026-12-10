@@ -1,6 +1,5 @@
 package com.walksocket.er.sqlite;
 
-import com.google.gson.internal.LinkedTreeMap;
 import com.walksocket.er.FileUtils;
 import com.walksocket.er.Json;
 import com.walksocket.er.Log;

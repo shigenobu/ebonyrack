@@ -128,6 +128,11 @@ public class Workspace extends ErConnectorPositioned {
   private final Set<ErConnector> positionedConnectorsTableToTable = new HashSet<>();
 
   /**
+   * pass reorder.
+   */
+  private boolean passReorder = false;
+
+  /**
    * Constructor.
    *
    * @param root       root
@@ -268,6 +273,8 @@ public class Workspace extends ErConnectorPositioned {
    * read data.
    */
   public void readData() {
+    passReorder = true;
+
     readTable();
     readSequence();
     readNote();
@@ -283,6 +290,14 @@ public class Workspace extends ErConnectorPositioned {
         && positionedConnectorsNoteToTable.size() == 0) {
       root.setVisible(true);
     }
+
+    reorder();
+    passReorder = false;
+
+    side.enableReload();
+    side.reloadTable();
+    side.reloadSequence();
+    side.reloadNote();
   }
 
   /**
@@ -505,7 +520,9 @@ public class Workspace extends ErConnectorPositioned {
     side.notifyAddTable(table);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     table.requestFocusInWindow();
@@ -527,7 +544,9 @@ public class Workspace extends ErConnectorPositioned {
     remove(table);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     requestFocusInWindow();
@@ -546,7 +565,9 @@ public class Workspace extends ErConnectorPositioned {
     side.notifyAddSequence(sequence);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     sequence.requestFocusInWindow();
@@ -568,7 +589,9 @@ public class Workspace extends ErConnectorPositioned {
     remove(sequence);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     requestFocusInWindow();
@@ -587,7 +610,9 @@ public class Workspace extends ErConnectorPositioned {
     side.notifyAddNote(note);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     note.requestFocusInWindow();
@@ -609,7 +634,9 @@ public class Workspace extends ErConnectorPositioned {
     remove(note);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     requestFocusInWindow();
@@ -628,7 +655,9 @@ public class Workspace extends ErConnectorPositioned {
     add(connector);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     connector.requestFocusInWindow();
@@ -663,7 +692,9 @@ public class Workspace extends ErConnectorPositioned {
     add(connector);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     connector.requestFocusInWindow();
@@ -698,7 +729,9 @@ public class Workspace extends ErConnectorPositioned {
     add(connector);
 
     // reorder
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
 
     // focus
     connector.requestFocusInWindow();
@@ -811,7 +844,9 @@ public class Workspace extends ErConnectorPositioned {
    * reload table.
    */
   public void reloadTable() {
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
     side.reloadTable();
   }
 
@@ -819,7 +854,9 @@ public class Workspace extends ErConnectorPositioned {
    * reload sequence.
    */
   public void reloadSequence() {
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
     side.reloadSequence();
   }
 
@@ -827,7 +864,9 @@ public class Workspace extends ErConnectorPositioned {
    * reload note.
    */
   public void reloadNote() {
-    reorder();
+    if (!passReorder) {
+      reorder();
+    }
     side.reloadNote();
   }
 
